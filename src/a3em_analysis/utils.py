@@ -17,7 +17,7 @@ def preprocess(audio: np.ndarray, sample_rate: int, normalization: float = 0.7):
     audio = librosa.resample(audio, orig_sr=sample_rate, target_sr=2000)
 
     # high pass filter
-    high_pass = butter(2, 4, btype='highpass', fs=sample_rate, output='sos')
+    high_pass = butter(2, 4, btype='highpass', fs=2000, output='sos')
     audio = sosfilt(high_pass, audio)
 
     # normalize 70%
