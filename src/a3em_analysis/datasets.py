@@ -123,7 +123,7 @@ class Arden(Dataset):
     def __prefetch(self):
         if not self.__validate_local_data():
             self.__download_data()
-        audiomoth_files = sorted(self.audiomoth_path.glob('*.WAV'))
+        audiomoth_files = sorted(self.audiomoth_path.glob('*.wav'))
         annotation_files = sorted(self.annotations_path.glob('*.txt'))
         file_stems = [file.stem for file in audiomoth_files]
         file_pairs = [
@@ -142,7 +142,7 @@ class Arden(Dataset):
     def __validate_local_data(self):
         if not (self.audiomoth_path.exists() and self.annotations_path.exists()):
             return False
-        audiomoth_contents = sorted(self.audiomoth_path.glob('*.WAV'))
+        audiomoth_contents = sorted(self.audiomoth_path.glob('*.wav'))
         annotations_contents = sorted(self.annotations_path.glob('*.txt'))
         annotations_stems = [file.stem for file in annotations_contents]
         audiomoth_stems = [file.stem for file in audiomoth_contents]
